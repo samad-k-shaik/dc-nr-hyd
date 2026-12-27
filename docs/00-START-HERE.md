@@ -2,6 +2,41 @@
 
 Read this before any task. It is written for **developers and AI agents**. If a task and this file disagree, this file wins: stop and tell the reviewer.
 
+## New here? Read this first
+
+You don't need to know Google Cloud or have built an application before. Each task explains its new words, gives commands to copy, and says what you should see.
+
+**How an application like this works**
+
+1. Someone sends a **request** to our **API**, for example "here is a PDF".
+2. Our Python code does the work and sends an **answer** back.
+3. Files and data are kept in **Google Cloud**: computers and services we rent from Google.
+
+**First on your laptop, then in the cloud.** You build each part in **fake mode**, where small stand-ins replace Google's services. It's free and you can't break anything. After that you connect the real service.
+
+**Your everyday routine**
+
+```bash
+git checkout main && git pull                  # get the newest code
+git checkout -b feature/task-01-upload         # your own branch, named in the task
+# ... build one step and run its check ...
+make test                                      # check everything
+git add backend/app/main.py                    # choose the files you changed
+git commit -m "Add the upload endpoint"        # save them with a short message
+git push -u origin feature/task-01-upload      # send your branch to GitHub
+```
+
+Then open GitHub and click **Compare & pull request**. The reviewer reads it and merges it. Run `git status` whenever you're not sure what changed.
+
+**When you're stuck**
+
+1. Read the last lines of the error message: they usually name the problem.
+2. Look at "If you get stuck" in the task.
+3. Ask your AI agent to **explain** the error, not only to fix it.
+4. After 30 minutes, comment on the issue: what you tried, what you expected, what happened. Asking is normal and welcome.
+
+**Don't get a surprise bill.** Fake mode is free. Real Google services can cost money, and training models costs the most. Ask the reviewer before you create anything in Google Cloud, and to set a budget alert on the project.
+
 ## 1. What the application is for
 
 **The problem.** A bank receives trade documents as one PDF: an invoice, a packing list and a waybill, often scanned together. Today a person reads each page and types the values into a system. That is slow, and typing mistakes are easy to make.
@@ -43,6 +78,12 @@ Example, with made-up values:
 
 | Word | Meaning |
 |---|---|
+| API | The way other programs talk to our application |
+| Endpoint | One address in the API, such as `POST /api/documents` |
+| Bucket | A storage area for files in Google Cloud |
+| Service account | A Google identity for our program |
+| Role | A set of permissions |
+| Unit test | Small code that checks one piece of our code |
 | Bundle | One uploaded PDF that can hold several documents |
 | Sub-document | One invoice, packing list or waybill inside the bundle |
 | Classifier | A Document AI model that says what a page is |

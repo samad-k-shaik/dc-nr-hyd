@@ -103,7 +103,7 @@ These commands work once their task is done. You need Python 3.12.
 
 ## Tasks
 
-Work is planned in [GitHub Issues](https://github.com/samad-k-shaik/dc-nr-hyd/issues). Do the tasks in order, one at a time. Each one lists its steps, how to check them, and when it's done.
+Start with the pinned issue [START HERE: all tasks in order](https://github.com/samad-k-shaik/dc-nr-hyd/issues/18), or open the [issue list sorted from Task 00](https://github.com/samad-k-shaik/dc-nr-hyd/issues?q=is%3Aissue+sort%3Acreated-asc). Do the tasks in order, one at a time. Each one lists its steps, how to check them, and when it's done.
 
 | Task | What you build |
 |---|---|
@@ -128,7 +128,7 @@ Work is planned in [GitHub Issues](https://github.com/samad-k-shaik/dc-nr-hyd/is
 
 **Developers**
 
-1. Read the [START HERE guide](docs/00-START-HERE.md), then the whole task.
+1. Read the [START HERE guide](docs/00-START-HERE.md), then the whole task. New to Google Cloud? The guide begins with a section for you.
 2. Create the branch named in the task.
 3. Build one step, run its check, and comment on the issue.
 4. Open a pull request. `main` is protected, so a reviewer must approve it.
