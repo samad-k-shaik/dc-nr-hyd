@@ -1,0 +1,13 @@
+from backend.app.config import Settings
+from backend.app.main import create_app
+
+
+def test_default_settings_use_fake_mode(monkeypatch):
+    monkeypatch.delenv("GCP_MODE", raising=False)
+    assert Settings().gcp_mode == "fake"
+
+
+def test_health_endpoint():
+    app = create_app()
+    health_route = next(route for route in app.routes if route.path == "/health")
+    assert health_route.endpoint() == {"status": "ok"}
