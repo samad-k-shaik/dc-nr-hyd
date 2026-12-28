@@ -1,0 +1,85 @@
+from datetime import datetime
+from enum import StrEnum
+
+from pydantic import BaseModel, ConfigDict
+
+
+class DocumentStatus(StrEnum):
+    UPLOADED = "uploaded"
+    SPLITTING = "splitting"
+    CLASSIFYING = "classifying"
+    EXTRACTING = "extracting"
+    SCORING = "scoring"
+    NEEDS_REVIEW = "needs_review"
+    COMPLETED = "completed"
+    FAILED = "failed"
+
+
+class Box(BaseModel):
+    x: float
+    y: float
+    width: float
+    height: float
+
+
+class ExtractedField(BaseModel):
+    id: str
+    key: str
+    label: str
+    section: str
+    value: str | None = None
+    normalized_value: str | None = None
+    confidence: float = 0
+    page: int = 1
+    box: Box | None = None
+    corrected: bool = False
+    original_value: str | None = None
+
+
+class LineItemTable(BaseModel):
+    id: str
+    label: str
+    columns: list[dict[str, str]] = []
+    rows: list[dict[str, object]] = []
+
+
+class SubDocument(BaseModel):
+    id: str
+    vendor: str | None = None
+    type: str | None = None
+    label: str = "Unknown"
+    pages: list[int] = []
+    classifier_confidence: float = 0
+    label_confirmed: bool = False
+    confidence: float = 0
+    warnings: list[str] = []
+    fields: list[ExtractedField] = []
+    tables: list[LineItemTable] = []
+
+
+def camel_case(value: str) -> str:
+    parts = value.split("_")
+    return parts[0] + "".join(part.capitalize() for part in parts[1:])
+
+
+class DocumentSummary(BaseModel):
+    model_config = ConfigDict(alias_generator=camel_case, populate_by_name=True)
+
+    id: str
+    file_name: str
+    size_bytes: int
+    status: DocumentStatus
+    page_count: int | None = None
+    document_types: list[str] = []
+    overall_confidence: float | None = None
+    low_confidence_count: int = 0
+    attempts: int = 0
+    error: str | None = None
+    uploaded_at: datetime
+    updated_at: datetime
+    approved_at: datetime | None = None
+    exported_at: datetime | None = None
+
+
+class DocumentDetail(DocumentSummary):
+    sub_documents: list[SubDocument] = []
