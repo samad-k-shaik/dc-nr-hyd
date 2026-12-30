@@ -5,7 +5,7 @@ export function NotFoundPage() {
   return (
     <Message>
       This page doesn't exist.{' '}
-      <Link to="/documents" className="text-indigo-600 underline">
+      <Link to="/documents" className="text-emerald-700 underline">
         Go to Documents
       </Link>
     </Message>

@@ -30,7 +30,7 @@ export function UploadPage() {
       <h1 className="text-xl font-semibold">Upload a PDF</h1>
       <Message>Use made-up documents only, such as samples/sample-bundle.pdf.</Message>
 
-      <label className="block rounded-xl border-2 border-dashed border-slate-300 bg-white p-8 text-center focus-within:border-indigo-500">
+      <label className="block rounded-xl border-2 border-dashed border-slate-300 bg-white p-8 text-center focus-within:border-emerald-600">
         <span className="block text-sm font-medium">Choose a PDF, up to 20 MB</span>
         <input
           type="file"

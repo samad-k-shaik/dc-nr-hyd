@@ -1,4 +1,4 @@
-# The UI
+# The DocSure UI
 
 The screens people use to upload a PDF and see what happened to it.
 

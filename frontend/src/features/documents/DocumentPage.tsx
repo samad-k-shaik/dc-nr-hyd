@@ -15,7 +15,7 @@ export function DocumentPage() {
 
   return (
     <div className="space-y-4">
-      <Link to="/documents" className="text-sm text-indigo-600 hover:underline">
+      <Link to="/documents" className="text-sm text-emerald-700 hover:underline">
         ← All documents
       </Link>
       {error && <Message kind="error">{error.message}</Message>}

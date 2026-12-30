@@ -1,6 +1,6 @@
-# Document processing backend (GCP)
+# DocSure
 
-Document processing for bank document bundles (invoice, packing list and waybill) using Google Document AI. It reads each document, pulls out the values, and asks a person to check anything it isn't sure about.
+DocSure is document processing for bank document bundles (invoice, packing list and waybill) using Google Document AI. It reads each document, pulls out the values, and asks a person to check anything it isn't sure about.
 
 > **This repository is public.** Never add real customer or bank documents, values or screenshots from them, passwords, keys or `.env` files.
 

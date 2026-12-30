@@ -49,7 +49,7 @@ export function ExtractorExample() {
             onClick={() => setSelected(key)}
             className={clsx(
               'block w-full rounded-lg border p-3 text-left text-sm',
-              selected === key ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 hover:bg-slate-50',
+              selected === key ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 hover:bg-slate-50',
             )}
           >
             <span className="flex justify-between gap-2">

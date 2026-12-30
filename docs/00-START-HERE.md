@@ -1,4 +1,6 @@
-# START HERE: what this application is and how we build it
+# START HERE: what DocSure is and how we build it
+
+The application is called **DocSure**: a value is either sure, or a person checks it. The repository is called `dc-nr-hyd`.
 
 Read this before any task. It is written for **developers and AI agents**. If a task and this file disagree, this file wins: stop and tell the reviewer.
 

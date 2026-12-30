@@ -41,7 +41,7 @@ export function DocumentsPage() {
                   <td className="px-4 py-3">
                     <Link
                       to={`/documents/${document.id}`}
-                      className="font-medium break-all text-indigo-600 hover:underline"
+                      className="font-medium break-all text-emerald-700 hover:underline"
                     >
                       {document.fileName}
                     </Link>

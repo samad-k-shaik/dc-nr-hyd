@@ -12,9 +12,9 @@ const LINKS = [
 export function Layout() {
   return (
     <>
-      <header className="flex h-14 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-6">
+      <header className="flex h-14 items-center gap-2 border-b border-slate-200 bg-white px-3 sm:gap-4 sm:px-6">
         <img src="/favicon.svg" alt="" className="size-7" />
-        <span className="hidden font-semibold sm:inline">Document Processing</span>
+        <span className="font-semibold">DocSure</span>
         <nav className="flex gap-1">
           {LINKS.map(({ to, label }) => (
             <NavLink
@@ -22,8 +22,8 @@ export function Layout() {
               to={to}
               className={({ isActive }) =>
                 clsx(
-                  'rounded-md px-2 py-1.5 text-sm font-medium whitespace-nowrap sm:px-3',
-                  isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100',
+                  'rounded-md px-1.5 py-1.5 text-sm font-medium whitespace-nowrap sm:px-3',
+                  isActive ? 'bg-emerald-50 text-emerald-800' : 'text-slate-600 hover:bg-slate-100',
                 )
               }
             >
@@ -31,6 +31,8 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
+        {/* Says which project this is, so it isn't mixed up with another one. */}
+        <span className="ml-auto hidden text-xs text-slate-500 sm:inline">Project: dc-nr-hyd</span>
       </header>
       <main className="mx-auto max-w-6xl p-4 sm:p-6">
         <Outlet />
