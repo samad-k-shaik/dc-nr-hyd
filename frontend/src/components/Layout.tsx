@@ -5,6 +5,7 @@ import { NavLink, Outlet } from 'react-router'
 const LINKS = [
   { to: '/upload', label: 'Upload' },
   { to: '/documents', label: 'Documents' },
+  { to: '/how-it-works', label: 'How it works' },
 ]
 
 /** The frame around every page: the top bar, and the page below it. */
@@ -21,7 +22,7 @@ export function Layout() {
               to={to}
               className={({ isActive }) =>
                 clsx(
-                  'rounded-md px-3 py-1.5 text-sm font-medium',
+                  'rounded-md px-2 py-1.5 text-sm font-medium whitespace-nowrap sm:px-3',
                   isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100',
                 )
               }

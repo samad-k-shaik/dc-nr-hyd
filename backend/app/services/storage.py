@@ -38,6 +38,11 @@ def split_path(document_id: str, page_number: int) -> str:
     return f"splits/{document_id}/page-{page_number:04d}.pdf"
 
 
+def document_prefixes(document_id: str) -> list[str]:
+    """Return every folder that can hold files of this document. Later tasks add theirs here."""
+    return [f"originals/{document_id}/", f"splits/{document_id}/"]
+
+
 class GcsStorage:
     """Google Cloud Storage implementation with the same interface as FakeStorage."""
 

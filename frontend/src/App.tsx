@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { NotFoundPage } from './components/NotFoundPage'
 import { DocumentPage } from './features/documents/DocumentPage'
 import { DocumentsPage } from './features/documents/DocumentsPage'
+import { HowItWorksPage } from './features/how-it-works/HowItWorksPage'
 import { UploadPage } from './features/upload/UploadPage'
 
 // Every page and its address. A new feature adds one line here.
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
       { path: 'upload', element: <UploadPage /> },
       { path: 'documents', element: <DocumentsPage /> },
       { path: 'documents/:id', element: <DocumentPage /> },
+      { path: 'how-it-works', element: <HowItWorksPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

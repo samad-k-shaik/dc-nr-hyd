@@ -4,9 +4,11 @@ import { Loading } from '../../components/Loading'
 import { Message } from '../../components/Message'
 import { formatBytes, formatDateTime } from '../../lib/format'
 import { useDocument, usePdfLink } from './queries'
+import { ProgressLine } from './ProgressLine'
 import { StatusBadge } from './StatusBadge'
+import { WhereIsMyData } from './WhereIsMyData'
 
-/** One document: its details on the left and the PDF on the right. */
+/** One document: its progress, where its data is stored, its details and the PDF. */
 export function DocumentPage() {
   const { id = '' } = useParams()
   const { data: document, error } = useDocument(id)
@@ -25,6 +27,8 @@ export function DocumentPage() {
             <StatusBadge document={document} />
           </div>
           {document.error && <Message kind="error">{document.error}</Message>}
+          <ProgressLine document={document} />
+          <WhereIsMyData document={document} />
           <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
             <Details document={document} />
             <PdfPreview id={document.id} />

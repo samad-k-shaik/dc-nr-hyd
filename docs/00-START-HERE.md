@@ -149,9 +149,10 @@ frontend/src/
   App.tsx                      the list of pages and their addresses
   api/                         calls to the backend, and the data types
   components/                  small parts that every page can use
-  lib/                         small helpers, such as showing a file size
+  lib/                         small helpers, and the lists of steps and storage places
   features/upload/             the upload page
   features/documents/          the documents list, and the page for one document
+  features/how-it-works/       explains the pipeline and Document AI with a made-up example
 infra/                         scripts that create and deploy Google Cloud resources
 ```
 
@@ -183,6 +184,8 @@ The backend files are in `backend/app/`, and the UI folders are in `frontend/src
 3. Don't tidy up or rename files that aren't part of your task.
 4. If `main` changed while you were working, run `git pull origin main` on your branch, then `make test`.
 
+**When your task adds a step or stores something new,** update what the UI shows: `frontend/src/lib/steps.ts` and `frontend/src/lib/places.ts`. If it stores files, also add the folder to `document_prefixes` in `backend/app/services/storage.py`.
+
 **One rule for the data shapes:** if you change `backend/app/models/schemas.py`, change `frontend/src/api/types.ts` in the same pull request.
 
 ## 7. Where files are stored
@@ -211,6 +214,7 @@ All paths start with `/api`. JSON keys are `camelCase`. Times are UTC in ISO 860
 | `GET /documents?status=` | List, newest first | 200 summaries | | 01 |
 | `GET /documents/{id}` | Everything about one document | 200 detail | 404 | 01 |
 | `GET /documents/{id}/pdf-url` | Link to the PDF, about 15 minutes | 200 `url`, `expiresAt` | 404 | 01 |
+| `GET /documents/{id}/files` | Where its files are stored | 200 `mode` (`fake` or `gcp`), `bucket`, `paths` | 404 | 02 |
 | `PATCH /documents/{id}/fields/{fieldId}` | Correct or confirm: `{"value": "..."}` | 200 detail | 404, 409 | 11 |
 | `PATCH /documents/{id}/sub-documents/{subId}` | Set the label: `{"vendor": "...", "type": "..."}` | 200 summary | 404, 409, 422 | 11 |
 | `POST /documents/{id}/reclassify` | Classify and extract again | 200 summary | 404, 409 | 11 |

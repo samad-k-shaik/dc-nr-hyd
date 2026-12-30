@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
-import { getDocument, getPdfLink, listDocuments } from '../../api/client'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { getDocument, getDocumentFiles, getPdfLink, listDocuments } from '../../api/client'
 import { isWorking } from './status'
 
 // While the backend is working, ask again every 2 seconds, so the page updates by itself.
@@ -19,6 +19,15 @@ export function useDocument(id: string) {
     queryFn: () => getDocument(id),
     refetchInterval: (query) =>
       query.state.data && isWorking(query.state.data) ? ASK_AGAIN_MS : false,
+  })
+}
+
+/** `updatedAt` is part of the key, so the files are read again each time the document changes. */
+export function useDocumentFiles(id: string, updatedAt: string) {
+  return useQuery({
+    queryKey: ['documents', id, 'files', updatedAt],
+    queryFn: () => getDocumentFiles(id),
+    placeholderData: keepPreviousData,
   })
 }
 

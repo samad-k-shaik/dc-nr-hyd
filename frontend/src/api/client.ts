@@ -1,4 +1,4 @@
-import type { DocumentDetail, DocumentSummary, PdfLink } from './types'
+import type { DocumentDetail, DocumentFiles, DocumentSummary, PdfLink } from './types'
 
 /** An error with a message we can show to the user. */
 export class ApiError extends Error {
@@ -46,6 +46,10 @@ export function getDocument(id: string) {
 
 export function getPdfLink(id: string) {
   return request<PdfLink>(`/documents/${encodeURIComponent(id)}/pdf-url`)
+}
+
+export function getDocumentFiles(id: string) {
+  return request<DocumentFiles>(`/documents/${encodeURIComponent(id)}/files`)
 }
 
 export function uploadDocument(file: File) {

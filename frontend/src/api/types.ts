@@ -27,6 +27,14 @@ export interface DocumentSummary {
 /** One document. Task 05 adds `subDocuments` here. */
 export type DocumentDetail = DocumentSummary
 
+/** Where the files of one document are stored. */
+export interface DocumentFiles {
+  /** `fake`: only in this computer's memory. `gcp`: in Google Cloud Storage. */
+  mode: 'fake' | 'gcp'
+  bucket: string
+  paths: string[]
+}
+
 export interface PdfLink {
   url: string
   expiresAt: string
