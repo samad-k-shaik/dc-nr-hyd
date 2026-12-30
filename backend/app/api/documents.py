@@ -14,7 +14,10 @@ router = APIRouter(prefix="/api/documents", tags=["documents"])
 
 
 def safe_file_name(name: str) -> str:
-    return PurePath(name or "upload.pdf").name
+    # Keep only the last part, so a name can't point to another folder.
+    # Windows uses "\\" between folders, so treat it like "/".
+    last_part = PurePath(name.replace("\\", "/")).name
+    return "upload.pdf" if last_part in ("", "..") else last_part
 
 
 @router.post("", response_model=DocumentSummary, status_code=201)
@@ -36,7 +39,10 @@ async def upload_document(
         id=document_id, file_name=file_name, size_bytes=len(data), status=DocumentStatus.UPLOADED,
         uploaded_at=now, updated_at=now,
     )
-    storage.upload("main", original_path(document_id, file_name), data, file.content_type or "application/pdf")
+    # We checked that this is a PDF, so don't use the type the uploader sent.
+    storage.upload(
+        settings.storage_bucket, original_path(document_id, file_name), data, "application/pdf"
+    )
     return repository.save(document)
 
 
@@ -54,16 +60,31 @@ def get_document(document_id: str, repository=Depends(get_repository)):
 
 
 @router.get("/{document_id}/pdf-url")
-def get_pdf_url(document_id: str, repository=Depends(get_repository), storage=Depends(get_storage)):
+def get_pdf_url(
+    document_id: str,
+    settings: Settings = Depends(get_settings),
+    repository=Depends(get_repository),
+    storage=Depends(get_storage),
+):
     document = repository.get(document_id)
     if not document:
         raise HTTPException(status_code=404, detail="Document not found")
-    url, expires_at = storage.signed_url("main", original_path(document_id, document.file_name))
+    url, expires_at = storage.signed_url(
+        settings.storage_bucket, original_path(document_id, document.file_name)
+    )
     return {"url": url, "expiresAt": expires_at}
 
 
 @router.get("/storage/{bucket}/{path:path}", include_in_schema=False)
-def serve_fake_file(bucket: str, path: str, storage=Depends(get_storage)):
+def serve_fake_file(
+    bucket: str,
+    path: str,
+    settings: Settings = Depends(get_settings),
+    storage=Depends(get_storage),
+):
+    # Practice mode only. With real storage, this would let anyone read private files.
+    if settings.gcp_mode != "fake":
+        raise HTTPException(status_code=404, detail="File not found")
     try:
         data, content_type = storage.download(bucket, path)
     except KeyError as exc:

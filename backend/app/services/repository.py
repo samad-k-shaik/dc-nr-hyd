@@ -4,10 +4,12 @@ from backend.app.models.schemas import DocumentDetail, DocumentStatus
 
 
 class InMemoryDocumentRepository:
+    """Stores document metadata in memory until the Firestore task is implemented."""
     def __init__(self):
         self.documents: dict[str, DocumentDetail] = {}
 
     def save(self, document: DocumentDetail) -> DocumentDetail:
+        # Deep copies stop callers from changing the stored record accidentally.
         self.documents[document.id] = deepcopy(document)
         return deepcopy(document)
 
@@ -16,5 +18,6 @@ class InMemoryDocumentRepository:
         return deepcopy(document) if document else None
 
     def list(self, status: DocumentStatus | None = None) -> list[DocumentDetail]:
+        # Newest uploads appear first, with an optional status filter for reviewers.
         documents = [doc for doc in self.documents.values() if status is None or doc.status == status]
         return [deepcopy(doc) for doc in sorted(documents, key=lambda doc: doc.uploaded_at, reverse=True)]
