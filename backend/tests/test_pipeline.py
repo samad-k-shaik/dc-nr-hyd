@@ -35,7 +35,8 @@ def test_pipeline_splits_and_stores_pages():
 
     assert result.status == DocumentStatus.SPLITTING
     assert result.page_count == 3
-    assert storage.list("main", f"splitted_documents/{document.id}/") == [
+    assert result.updated_at > document.updated_at
+    assert storage.list("main", f"splits/{document.id}/") == [
         split_path(document.id, 1),
         split_path(document.id, 2),
         split_path(document.id, 3),
@@ -65,3 +66,4 @@ def test_pipeline_marks_broken_pdf_as_failed():
 
     assert result.status == DocumentStatus.FAILED
     assert result.error == "The uploaded file is not a readable PDF"
+    assert result.updated_at > document.updated_at

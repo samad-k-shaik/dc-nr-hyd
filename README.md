@@ -57,7 +57,7 @@ Each of **5 vendors** sends **3 document types**: invoice, packing list and wayb
 ```
 gs://<project>-doc-ai/                                   main bucket
   originals/{documentId}/{fileName}                      the uploaded PDF
-  splitted_documents/{documentId}/page-0001.pdf         one file per page
+  splits/{documentId}/page-0001.pdf                      one file per page
   classified/{vendor}_{type}/{documentId}/page-0001.pdf  the 15 folders
   results/{documentId}/extraction.json                   values, boxes and page numbers
 

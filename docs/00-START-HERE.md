@@ -152,7 +152,7 @@ infra/                         scripts that create and deploy Google Cloud resou
 ```
 gs://<project>-doc-ai/                                     main bucket
   originals/{documentId}/{fileName}                        Task 01
-  splitted_documents/{documentId}/page-0001.pdf           Task 02
+  splits/{documentId}/page-0001.pdf                        Task 02
   classified/{vendor}_{type}/{documentId}/page-0001.pdf    Task 05
   results/{documentId}/extraction.json                     Task 07
 

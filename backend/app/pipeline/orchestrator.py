@@ -1,6 +1,7 @@
 import logging
+from datetime import UTC, datetime
 
-from backend.app.models.schemas import DocumentStatus
+from backend.app.models.schemas import DocumentDetail, DocumentStatus
 from backend.app.services.pdf_splitter import split_pages
 from backend.app.services.repository import InMemoryDocumentRepository
 from backend.app.services.storage import original_path, split_path
@@ -16,6 +17,11 @@ class Pipeline:
         self.repository = repository
         self.bucket = bucket
 
+    def _save(self, document: DocumentDetail) -> DocumentDetail:
+        # Every save is a change, so record the time.
+        document.updated_at = datetime.now(UTC)
+        return self.repository.save(document)
+
     def run(self, document_id: str, mode: str = "full"):
         if mode != "full":
             raise ValueError(f"Unsupported pipeline mode: {mode}")
@@ -26,7 +32,7 @@ class Pipeline:
 
         document.status = DocumentStatus.SPLITTING
         document.error = None
-        self.repository.save(document)
+        self._save(document)
 
         try:
             data, _ = self.storage.download(
@@ -41,9 +47,9 @@ class Pipeline:
                     "application/pdf",
                 )
             document.page_count = len(pages)
-            return self.repository.save(document)
+            return self._save(document)
         except Exception as exc:
             logger.exception("Document pipeline failed for %s", document_id)
             document.status = DocumentStatus.FAILED
             document.error = str(exc)
-            return self.repository.save(document)
+            return self._save(document)

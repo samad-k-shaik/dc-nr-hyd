@@ -8,5 +8,5 @@ class Settings(BaseSettings):
 
     gcp_mode: str = Field(default="fake", pattern="^(fake|gcp)$")
     gcp_project_id: str | None = None
-    storage_bucket: str = "raw_dataset_narendra"
+    storage_bucket: str = "your-project-id-doc-ai"
     max_upload_mb: int = 20
