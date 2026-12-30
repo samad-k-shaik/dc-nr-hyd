@@ -4,7 +4,8 @@ from backend.app.main import create_app
 
 def test_default_settings_use_fake_mode(monkeypatch):
     monkeypatch.delenv("GCP_MODE", raising=False)
-    assert Settings().gcp_mode == "fake"
+    # _env_file=None means: don't read anyone's own backend/.env file.
+    assert Settings(_env_file=None).gcp_mode == "fake"
 
 
 def test_health_endpoint():

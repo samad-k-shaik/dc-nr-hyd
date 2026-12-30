@@ -33,6 +33,11 @@ def original_path(document_id: str, file_name: str) -> str:
     return f"originals/{document_id}/{file_name}"
 
 
+def split_path(document_id: str, page_number: int) -> str:
+    """Return the object path for a one-page PDF split from an uploaded document."""
+    return f"splits/{document_id}/page-{page_number:04d}.pdf"
+
+
 class GcsStorage:
     """Google Cloud Storage implementation with the same interface as FakeStorage."""
 

@@ -1,5 +1,7 @@
 """Send real requests to the app, with practice storage instead of Google Cloud."""
 
+from pathlib import Path
+
 import pytest
 from backend.app.config import Settings
 from backend.app.dependencies import get_repository, get_settings, get_storage
@@ -79,3 +81,14 @@ def test_names_inside_sub_documents_are_camel_case():
     data = SubDocument(id="invoice-1").model_dump(by_alias=True)
     assert "classifierConfidence" in data
     assert "classifier_confidence" not in data
+
+
+def test_sample_is_split_after_the_answer(client):
+    sample = Path(__file__).parents[2] / "samples" / "sample-bundle.pdf"
+    response = upload(client, data=sample.read_bytes())
+    # The answer is written before splitting starts.
+    assert response.json()["status"] == "uploaded"
+    assert response.json()["pageCount"] is None
+    detail = client.get(f"/api/documents/{response.json()['id']}").json()
+    assert detail["status"] == "splitting"
+    assert detail["pageCount"] == 3

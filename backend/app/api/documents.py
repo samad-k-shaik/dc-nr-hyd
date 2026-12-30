@@ -7,7 +7,9 @@ from backend.app.dependencies import get_repository, get_settings, get_storage
 from backend.app.models.schemas import DocumentDetail, DocumentStatus, DocumentSummary
 from backend.app.services.repository import InMemoryDocumentRepository
 from backend.app.services.storage import FakeStorage, original_path
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
+from backend.app.services.tasks import dispatch
+from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
@@ -22,6 +24,7 @@ def safe_file_name(name: str) -> str:
 
 @router.post("", response_model=DocumentSummary, status_code=201)
 async def upload_document(
+    background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
     settings: Settings = Depends(get_settings),
     storage: FakeStorage = Depends(get_storage),
@@ -40,10 +43,20 @@ async def upload_document(
         uploaded_at=now, updated_at=now,
     )
     # We checked that this is a PDF, so don't use the type the uploader sent.
-    storage.upload(
-        settings.storage_bucket, original_path(document_id, file_name), data, "application/pdf"
+    # Saving can be slow, so do it on the side. Other users don't have to wait.
+    await run_in_threadpool(
+        storage.upload,
+        settings.storage_bucket,
+        original_path(document_id, file_name),
+        data,
+        "application/pdf",
     )
-    return repository.save(document)
+    saved = repository.save(document)
+    # Splitting starts after the answer is sent.
+    background_tasks.add_task(
+        dispatch, document_id, "full", storage, repository, settings.storage_bucket
+    )
+    return saved
 
 
 @router.get("", response_model=list[DocumentSummary])
