@@ -9,5 +9,5 @@ def test_default_settings_use_fake_mode(monkeypatch):
 
 def test_health_endpoint():
     app = create_app()
-    health_route = next(route for route in app.routes if route.path == "/health")
+    health_route = next(route for route in app.routes if getattr(route, "path", None) == "/health")
     assert health_route.endpoint() == {"status": "ok"}
