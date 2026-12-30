@@ -4,9 +4,14 @@ from pathlib import PurePath
 
 from backend.app.config import Settings
 from backend.app.dependencies import get_repository, get_settings, get_storage
-from backend.app.models.schemas import DocumentDetail, DocumentStatus, DocumentSummary
+from backend.app.models.schemas import (
+    DocumentDetail,
+    DocumentFiles,
+    DocumentStatus,
+    DocumentSummary,
+)
 from backend.app.services.repository import InMemoryDocumentRepository
-from backend.app.services.storage import FakeStorage, original_path
+from backend.app.services.storage import FakeStorage, document_prefixes, original_path
 from backend.app.services.tasks import dispatch
 from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, UploadFile
 from fastapi.concurrency import run_in_threadpool
@@ -86,6 +91,24 @@ def get_pdf_url(
         settings.storage_bucket, original_path(document_id, document.file_name)
     )
     return {"url": url, "expiresAt": expires_at}
+
+
+@router.get("/{document_id}/files", response_model=DocumentFiles)
+def list_document_files(
+    document_id: str,
+    settings: Settings = Depends(get_settings),
+    repository=Depends(get_repository),
+    storage=Depends(get_storage),
+):
+    if not repository.get(document_id):
+        raise HTTPException(status_code=404, detail="Document not found")
+    # Ask the storage itself, so the answer shows what is really there.
+    paths = [
+        path
+        for prefix in document_prefixes(document_id)
+        for path in storage.list(settings.storage_bucket, prefix)
+    ]
+    return DocumentFiles(mode=settings.gcp_mode, bucket=settings.storage_bucket, paths=paths)
 
 
 @router.get("/storage/{bucket}/{path:path}", include_in_schema=False)

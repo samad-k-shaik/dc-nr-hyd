@@ -89,3 +89,12 @@ class DocumentSummary(ApiModel):
 
 class DocumentDetail(DocumentSummary):
     sub_documents: list[SubDocument] = []
+
+
+class DocumentFiles(ApiModel):
+    """Where the files of one document are stored."""
+
+    # "fake" means the files are only in this computer's memory, not in Google Cloud.
+    mode: str
+    bucket: str
+    paths: list[str] = []

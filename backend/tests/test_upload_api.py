@@ -92,3 +92,22 @@ def test_sample_is_split_after_the_answer(client):
     detail = client.get(f"/api/documents/{response.json()['id']}").json()
     assert detail["status"] == "splitting"
     assert detail["pageCount"] == 3
+
+
+def test_files_lists_where_everything_is_stored(client):
+    sample = Path(__file__).parents[2] / "samples" / "sample-bundle.pdf"
+    document_id = upload(client, data=sample.read_bytes()).json()["id"]
+    upload(client)  # Another document: its files must not be in the answer.
+    files = client.get(f"/api/documents/{document_id}/files").json()
+    assert files["mode"] == "fake"
+    assert files["bucket"] == "your-project-id-doc-ai"
+    assert files["paths"] == [
+        f"originals/{document_id}/bundle.pdf",
+        f"splits/{document_id}/page-0001.pdf",
+        f"splits/{document_id}/page-0002.pdf",
+        f"splits/{document_id}/page-0003.pdf",
+    ]
+
+
+def test_files_of_unknown_document_gives_404(client):
+    assert client.get("/api/documents/missing/files").status_code == 404
