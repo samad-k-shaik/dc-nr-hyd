@@ -121,8 +121,9 @@ Example, with made-up values:
 | Document status | Firestore |
 | Background work | Cloud Tasks |
 | Running it | Cloud Run, one Docker image |
+| Screens (UI) | React, TypeScript, Vite, Tailwind |
 
-Don't replace any of these with another tool. There is no user interface in this project: test through the API page at `http://localhost:8080/docs`.
+Don't replace any of these with another tool. Use the application at `http://localhost:5173`, and try the API on its own at `http://localhost:8080/docs`.
 
 ## 6. Project layout
 
@@ -144,8 +145,45 @@ backend/
   app/pipeline/                the steps, scoring and vendor check
   app/services/                one file per Google service
   tests/
+frontend/src/
+  App.tsx                      the list of pages and their addresses
+  api/                         calls to the backend, and the data types
+  components/                  small parts that every page can use
+  lib/                         small helpers, such as showing a file size
+  features/upload/             the upload page
+  features/documents/          the documents list, and the page for one document
 infra/                         scripts that create and deploy Google Cloud resources
 ```
+
+### Who works where
+
+A **conflict** happens when two people change the same lines, and git can't choose which one to keep. If each person works in different files, this happens much less.
+
+| Task | Its own files | UI folder |
+|---|---|---|
+| 03 | `scripts/split_training_bundles.py` | - |
+| 04, 06 | `infra/README.md` | - |
+| 05, 07 | `services/docai.py`, `services/docai_mapping.py`, `pipeline/scoring.py` | `features/documents/` |
+| 08 | `pipeline/scoring.py` | `features/documents/` |
+| 09 | `pipeline/vendor_check.py` | - |
+| 10 | `services/bigquery.py`, `infra/bigquery_schema.json` | - |
+| 11 | `api/documents.py` | `features/review/` (new) |
+| 12 | `services/repository.py` | - |
+| 13 | `services/tasks.py`, `api/internal.py` | - |
+| 14 | `Dockerfile`, `infra/deploy.sh` | - |
+
+The backend files are in `backend/app/`, and the UI folders are in `frontend/src/`. The task itself has the full list of files.
+
+**Shared files.** Many tasks change these, so conflicts are most likely here: `pipeline/orchestrator.py`, `services/storage.py`, `config.py`, `dependencies.py`, `models/schemas.py`, `backend/requirements.txt`, `backend/.env.example`, `infra/setup.sh`, `frontend/src/App.tsx` and `frontend/src/api/`. Change only the lines you need, and tell the others first.
+
+**Four habits that prevent conflicts**
+
+1. Before each task: `git checkout main`, then `git pull`, then make a new branch.
+2. One task, one branch, one small pull request.
+3. Don't tidy up or rename files that aren't part of your task.
+4. If `main` changed while you were working, run `git pull origin main` on your branch, then `make test`.
+
+**One rule for the data shapes:** if you change `backend/app/models/schemas.py`, change `frontend/src/api/types.ts` in the same pull request.
 
 ## 7. Where files are stored
 
