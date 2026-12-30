@@ -2,9 +2,9 @@ from backend.app.config import Settings
 from backend.app.main import create_app
 
 
-def test_default_settings_use_fake_mode(monkeypatch):
+def test_default_settings_use_gcp_mode(monkeypatch):
     monkeypatch.delenv("GCP_MODE", raising=False)
-    assert Settings().gcp_mode == "fake"
+    assert Settings().gcp_mode == "gcp"
 
 
 def test_health_endpoint():

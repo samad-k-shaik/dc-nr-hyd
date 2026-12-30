@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict
 
 
 class DocumentStatus(StrEnum):
+    # These statuses describe the document's journey through the future pipeline.
     UPLOADED = "uploaded"
     SPLITTING = "splitting"
     CLASSIFYING = "classifying"
@@ -63,6 +64,7 @@ def camel_case(value: str) -> str:
 
 
 class DocumentSummary(BaseModel):
+    # API responses use camelCase while Python code uses the more readable snake_case.
     model_config = ConfigDict(alias_generator=camel_case, populate_by_name=True)
 
     id: str
