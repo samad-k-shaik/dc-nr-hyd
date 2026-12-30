@@ -1,0 +1,150 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1468 >>
+stream
+BT /F2 20 Tf 60 780 Td (CELESTRA) Tj ET
+BT /F1 10 Tf 60 762 Td (Fictional company - made-up test document) Tj ET
+BT /F2 16 Tf 60 725 Td (INVOICE) Tj ET
+BT /F2 10 Tf 60 695 Td (Invoice number:) Tj ET
+BT /F1 10 Tf 200 695 Td (INV-0001) Tj ET
+BT /F2 10 Tf 60 677 Td (Invoice date:) Tj ET
+BT /F1 10 Tf 200 677 Td (01-01-2026) Tj ET
+BT /F2 10 Tf 60 659 Td (Seller:) Tj ET
+BT /F1 10 Tf 200 659 Td (Celestra) Tj ET
+BT /F2 10 Tf 60 641 Td (Buyer:) Tj ET
+BT /F1 10 Tf 200 641 Td (Example Buyer Ltd) Tj ET
+BT /F2 10 Tf 60 623 Td (Currency:) Tj ET
+BT /F1 10 Tf 200 623 Td (INR) Tj ET
+60 605 m 535 605 l S
+BT /F2 10 Tf 60 591 Td (Item) Tj ET
+BT /F2 10 Tf 110 591 Td (Description) Tj ET
+BT /F2 10 Tf 300 591 Td (Quantity) Tj ET
+BT /F2 10 Tf 370 591 Td (Unit price) Tj ET
+BT /F2 10 Tf 460 591 Td (Amount) Tj ET
+60 585 m 535 585 l S
+BT /F1 10 Tf 60 569 Td (1) Tj ET
+BT /F1 10 Tf 110 569 Td (Sample widget A) Tj ET
+BT /F1 10 Tf 300 569 Td (100) Tj ET
+BT /F1 10 Tf 370 569 Td (500.00) Tj ET
+BT /F1 10 Tf 460 569 Td (50,000.00) Tj ET
+BT /F1 10 Tf 60 551 Td (2) Tj ET
+BT /F1 10 Tf 110 551 Td (Sample widget B) Tj ET
+BT /F1 10 Tf 300 551 Td (50) Tj ET
+BT /F1 10 Tf 370 551 Td (1,000.00) Tj ET
+BT /F1 10 Tf 460 551 Td (50,000.00) Tj ET
+BT /F2 10 Tf 330 523 Td (Subtotal:) Tj ET
+BT /F1 10 Tf 450 523 Td (1,00,000.00) Tj ET
+BT /F2 10 Tf 330 505 Td (Tax:) Tj ET
+BT /F1 10 Tf 450 505 Td (20,500.00) Tj ET
+BT /F2 10 Tf 330 487 Td (Grand total:) Tj ET
+BT /F1 10 Tf 450 487 Td (1,20,500.00) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1403 >>
+stream
+BT /F2 20 Tf 60 780 Td (CELESTRA) Tj ET
+BT /F1 10 Tf 60 762 Td (Fictional company - made-up test document) Tj ET
+BT /F2 16 Tf 60 725 Td (PACKING LIST) Tj ET
+BT /F2 10 Tf 60 695 Td (Packing list number:) Tj ET
+BT /F1 10 Tf 200 695 Td (PL-0001) Tj ET
+BT /F2 10 Tf 60 677 Td (Invoice number:) Tj ET
+BT /F1 10 Tf 200 677 Td (INV-0001) Tj ET
+BT /F2 10 Tf 60 659 Td (Date:) Tj ET
+BT /F1 10 Tf 200 659 Td (01-01-2026) Tj ET
+BT /F2 10 Tf 60 641 Td (Seller:) Tj ET
+BT /F1 10 Tf 200 641 Td (Celestra) Tj ET
+BT /F2 10 Tf 60 623 Td (Buyer:) Tj ET
+BT /F1 10 Tf 200 623 Td (Example Buyer Ltd) Tj ET
+60 605 m 535 605 l S
+BT /F2 10 Tf 60 591 Td (Carton) Tj ET
+BT /F2 10 Tf 130 591 Td (Description) Tj ET
+BT /F2 10 Tf 300 591 Td (Quantity) Tj ET
+BT /F2 10 Tf 370 591 Td (Net weight) Tj ET
+BT /F2 10 Tf 460 591 Td (Gross weight) Tj ET
+60 585 m 535 585 l S
+BT /F1 10 Tf 60 569 Td (1) Tj ET
+BT /F1 10 Tf 130 569 Td (Sample widget A) Tj ET
+BT /F1 10 Tf 300 569 Td (100) Tj ET
+BT /F1 10 Tf 370 569 Td (40.0 kg) Tj ET
+BT /F1 10 Tf 460 569 Td (42.0 kg) Tj ET
+BT /F1 10 Tf 60 551 Td (2) Tj ET
+BT /F1 10 Tf 130 551 Td (Sample widget B) Tj ET
+BT /F1 10 Tf 300 551 Td (50) Tj ET
+BT /F1 10 Tf 370 551 Td (30.0 kg) Tj ET
+BT /F1 10 Tf 460 551 Td (31.5 kg) Tj ET
+BT /F2 10 Tf 330 523 Td (Total cartons:) Tj ET
+BT /F1 10 Tf 450 523 Td (2) Tj ET
+BT /F2 10 Tf 330 505 Td (Total gross weight:) Tj ET
+BT /F1 10 Tf 450 505 Td (73.5 kg) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 1045 >>
+stream
+BT /F2 20 Tf 60 780 Td (CELESTRA) Tj ET
+BT /F1 10 Tf 60 762 Td (Fictional company - made-up test document) Tj ET
+BT /F2 16 Tf 60 725 Td (WAYBILL) Tj ET
+BT /F2 10 Tf 60 695 Td (Waybill number:) Tj ET
+BT /F1 10 Tf 200 695 Td (WB-0001) Tj ET
+BT /F2 10 Tf 60 677 Td (Invoice number:) Tj ET
+BT /F1 10 Tf 200 677 Td (INV-0001) Tj ET
+BT /F2 10 Tf 60 659 Td (Date:) Tj ET
+BT /F1 10 Tf 200 659 Td (02-01-2026) Tj ET
+BT /F2 10 Tf 60 641 Td (Shipper:) Tj ET
+BT /F1 10 Tf 200 641 Td (Celestra) Tj ET
+BT /F2 10 Tf 60 623 Td (Consignee:) Tj ET
+BT /F1 10 Tf 200 623 Td (Example Buyer Ltd) Tj ET
+BT /F2 10 Tf 60 605 Td (From:) Tj ET
+BT /F1 10 Tf 200 605 Td (Example City A) Tj ET
+BT /F2 10 Tf 60 587 Td (To:) Tj ET
+BT /F1 10 Tf 200 587 Td (Example City B) Tj ET
+60 569 m 535 569 l S
+BT /F2 10 Tf 60 555 Td (Pieces) Tj ET
+BT /F2 10 Tf 130 555 Td (Description) Tj ET
+BT /F2 10 Tf 370 555 Td (Gross weight) Tj ET
+60 549 m 535 549 l S
+BT /F1 10 Tf 60 533 Td (2) Tj ET
+BT /F1 10 Tf 130 533 Td (Cartons of sample widgets) Tj ET
+BT /F1 10 Tf 370 533 Td (73.5 kg) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000001928 00000 n 
+0000002064 00000 n 
+0000003519 00000 n 
+0000003656 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+4754
+%%EOF
