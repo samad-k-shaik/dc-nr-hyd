@@ -1,3 +1,4 @@
+# Why this file: the packages the backend needs to run.
 fastapi[standard]
 pydantic-settings
 google-cloud-storage

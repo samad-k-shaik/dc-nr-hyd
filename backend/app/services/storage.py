@@ -1,3 +1,5 @@
+"""Why this file: it saves files in memory or in Cloud Storage, and decides every file path."""
+
 from datetime import UTC, datetime, timedelta
 from urllib.parse import quote
 

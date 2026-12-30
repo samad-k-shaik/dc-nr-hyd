@@ -1,3 +1,5 @@
+"""Why this file: it has the web addresses people use, such as `POST /api/documents`."""
+
 import secrets
 from datetime import UTC, datetime
 from pathlib import PurePath

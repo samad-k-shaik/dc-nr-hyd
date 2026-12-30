@@ -1,3 +1,5 @@
+// Why this file: it is the only file that talks to the backend.
+
 import type { DocumentDetail, DocumentFiles, DocumentSummary, PdfLink } from './types'
 
 /** An error with a message we can show to the user. */

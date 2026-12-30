@@ -1,3 +1,5 @@
+# Why this file: one short command for each everyday job, the same on every computer.
+
 VENV := backend/.venv
 PYTHON := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip

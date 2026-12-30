@@ -1,3 +1,5 @@
+// Why this file: it lists the pipeline steps. Update it when your task finishes a step.
+
 import type { DocumentSummary } from '../api/types'
 
 export interface Step {

@@ -1,3 +1,5 @@
+// Why this file: it sets up Vite, the tool that runs and builds the UI.
+
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'

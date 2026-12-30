@@ -1,3 +1,5 @@
+"""Why this file: it saves and finds document records. Task 12 adds Firestore here."""
+
 from copy import deepcopy
 
 from backend.app.models.schemas import DocumentDetail, DocumentStatus

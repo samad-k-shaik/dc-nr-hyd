@@ -1,3 +1,5 @@
+"""Why this file: it checks counting and splitting, also with a broken PDF."""
+
 from io import BytesIO
 
 import pytest

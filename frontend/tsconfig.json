@@ -1,3 +1,4 @@
+// Why this file: it tells TypeScript which two setups to check.
 {
   "files": [],
   "references": [

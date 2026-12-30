@@ -1,3 +1,5 @@
+// Why this file: information and errors look the same on every page.
+
 import clsx from 'clsx'
 import type { ReactNode } from 'react'
 

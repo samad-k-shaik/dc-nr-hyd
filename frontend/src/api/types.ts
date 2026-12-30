@@ -1,3 +1,5 @@
+// Why this file: it describes the data from the backend, so mistakes show up while you type.
+
 // The data the backend sends us. It must match section 8 of docs/00-START-HERE.md.
 // If you change backend/app/models/schemas.py, change this file in the same pull request.
 

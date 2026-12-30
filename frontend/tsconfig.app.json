@@ -1,3 +1,4 @@
+// Why this file: TypeScript rules for the UI code in src/.
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",

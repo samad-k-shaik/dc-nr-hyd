@@ -1,3 +1,5 @@
+"""Why this file: it creates the app and connects the web addresses to it. The server starts here."""
+
 from backend.app.api.documents import router as documents_router
 from backend.app.config import Settings
 from fastapi import FastAPI

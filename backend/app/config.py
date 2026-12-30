@@ -1,3 +1,5 @@
+"""Why this file: every setting is in one place, so nobody writes a bucket name or a limit in the code."""
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 

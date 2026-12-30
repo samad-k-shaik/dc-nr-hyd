@@ -1,3 +1,5 @@
+// Why this file: it checks that a step is never shown as done too early.
+
 import { expect, it } from 'vitest'
 import { STEPS, stepState } from './steps'
 

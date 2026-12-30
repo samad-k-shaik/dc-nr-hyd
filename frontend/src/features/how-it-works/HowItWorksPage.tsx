@@ -1,3 +1,5 @@
+// Why this file: it explains the whole application to a new person.
+
 import { Card } from '../../components/Card'
 import { NotBuilt } from '../../components/NotBuilt'
 import { PLACES } from '../../lib/places'

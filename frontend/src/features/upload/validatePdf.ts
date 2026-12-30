@@ -1,3 +1,5 @@
+// Why this file: it finds a wrong file before we waste time sending it.
+
 /** The same limit as MAX_UPLOAD_MB in the backend. */
 const MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 

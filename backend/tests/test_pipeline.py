@@ -1,3 +1,5 @@
+"""Why this file: it checks that the steps run in order and that errors are recorded."""
+
 from datetime import UTC, datetime
 from io import BytesIO
 

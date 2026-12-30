@@ -1,3 +1,5 @@
+// Why this file: it is the small turning icon for work in progress.
+
 import clsx from 'clsx'
 import { LoaderCircle } from 'lucide-react'
 

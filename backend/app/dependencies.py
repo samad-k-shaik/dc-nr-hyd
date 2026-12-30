@@ -1,3 +1,5 @@
+"""Why this file: it chooses practice or real services once, so other files don't need to know which."""
+
 from functools import lru_cache
 
 from backend.app.config import Settings

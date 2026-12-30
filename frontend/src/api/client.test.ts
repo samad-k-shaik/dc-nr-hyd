@@ -1,3 +1,5 @@
+// Why this file: it checks the requests we send and the error messages we show.
+
 import { afterEach, expect, it, vi } from 'vitest'
 import { getDocument, uploadDocument } from './client'
 

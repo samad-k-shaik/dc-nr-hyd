@@ -1,3 +1,5 @@
+"""Why this file: it checks single functions behind the web addresses."""
+
 import pytest
 from backend.app.api.documents import get_document, list_documents, safe_file_name
 from backend.app.models.schemas import DocumentStatus

@@ -1,3 +1,5 @@
+"""Why this file: it counts the pages of a PDF and cuts it into single pages."""
+
 from io import BytesIO
 
 from pypdf import PdfReader, PdfWriter

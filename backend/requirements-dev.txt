@@ -1,3 +1,4 @@
+# Why this file: extra tools for tests and code checks. The app itself doesn't need them.
 pytest
 httpx
 ruff

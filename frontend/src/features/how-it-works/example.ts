@@ -1,3 +1,5 @@
+// Why this file: it holds the made-up values, away from the real code.
+
 // A made-up example, the same as in section 2 of docs/00-START-HERE.md.
 // Nothing here comes from Document AI.
 

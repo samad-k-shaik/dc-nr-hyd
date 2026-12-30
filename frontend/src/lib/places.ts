@@ -1,3 +1,5 @@
+// Why this file: it lists what we store and where. Update it when your task stores something new.
+
 export interface Place {
   data: string
   /** Where the data belongs in the finished application. */
