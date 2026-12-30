@@ -1,3 +1,5 @@
+"""Why this file: it checks saving, reading and deleting files in practice storage."""
+
 from backend.app.services.storage import FakeStorage, original_path
 
 

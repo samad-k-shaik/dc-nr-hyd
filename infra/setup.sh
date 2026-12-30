@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Prepares Google Cloud for Task 01: one bucket and one service account.
+# Why this file: everyone creates the same Google Cloud resources, without clicking by hand.
+# It prepares Google Cloud for Task 01: one bucket and one service account.
 #
 # THIS CHANGES GOOGLE CLOUD AND CAN COST MONEY. Ask the reviewer before you run it.
 #

@@ -1,3 +1,5 @@
+// Why this file: it turns the backend's status into words people understand.
+
 import type { DocumentStatus, DocumentSummary } from '../../api/types'
 
 type StatusInfo = Pick<DocumentSummary, 'status' | 'pageCount'>

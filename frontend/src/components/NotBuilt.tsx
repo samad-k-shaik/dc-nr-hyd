@@ -1,3 +1,5 @@
+// Why this file: it says honestly which parts don't exist yet.
+
 /** Marks something a later task will build. */
 export function NotBuilt({ task }: { task: string }) {
   return (

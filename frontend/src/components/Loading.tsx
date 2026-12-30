@@ -1,3 +1,5 @@
+// Why this file: it shows people that they need to wait.
+
 import { Spinner } from './Spinner'
 
 export function Loading() {

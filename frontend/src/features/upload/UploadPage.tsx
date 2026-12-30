@@ -1,3 +1,5 @@
+// Why this file: it is the page where people send a PDF.
+
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'

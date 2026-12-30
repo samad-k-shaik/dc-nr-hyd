@@ -1,3 +1,5 @@
+// Why this file: it is the page for one document.
+
 import { Link, useParams } from 'react-router'
 import type { DocumentDetail } from '../../api/types'
 import { Loading } from '../../components/Loading'

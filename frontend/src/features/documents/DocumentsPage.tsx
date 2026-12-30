@@ -1,3 +1,5 @@
+// Why this file: it is the page with the list of documents.
+
 import { Link } from 'react-router'
 import { buttonClass } from '../../components/buttonClass'
 import { Loading } from '../../components/Loading'

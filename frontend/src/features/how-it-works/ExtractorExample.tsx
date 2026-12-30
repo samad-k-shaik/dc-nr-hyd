@@ -1,3 +1,5 @@
+// Why this file: it shows how values are found on a page, with a made-up invoice.
+
 import clsx from 'clsx'
 import { useState } from 'react'
 import { FIELDS, isSure } from './example'

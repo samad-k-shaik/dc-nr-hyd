@@ -1,3 +1,5 @@
+// Why this file: it shows how far a document is.
+
 import clsx from 'clsx'
 import type { DocumentSummary } from '../../api/types'
 import { Card } from '../../components/Card'

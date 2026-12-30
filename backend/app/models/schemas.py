@@ -1,3 +1,5 @@
+"""Why this file: it describes the data we send as JSON. Change the UI's `types.ts` together with it."""
+
 from datetime import datetime
 from enum import StrEnum
 

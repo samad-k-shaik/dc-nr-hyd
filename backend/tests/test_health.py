@@ -1,3 +1,5 @@
+"""Why this file: it checks that the app starts, in practice mode, with safe settings."""
+
 from backend.app.config import Settings
 from backend.app.main import create_app
 

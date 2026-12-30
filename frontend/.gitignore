@@ -1,3 +1,5 @@
+# Why this file: it keeps installed packages and built files of the UI out of git.
+
 # Logs
 logs
 *.log

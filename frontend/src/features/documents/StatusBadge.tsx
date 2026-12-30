@@ -1,3 +1,5 @@
+// Why this file: a status has the same words and colour everywhere.
+
 import clsx from 'clsx'
 import type { DocumentSummary } from '../../api/types'
 import { Spinner } from '../../components/Spinner'

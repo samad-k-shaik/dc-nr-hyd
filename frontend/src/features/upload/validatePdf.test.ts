@@ -1,3 +1,5 @@
+// Why this file: it checks which files we accept and refuse.
+
 import { expect, it } from 'vitest'
 import { validatePdf } from './validatePdf'
 

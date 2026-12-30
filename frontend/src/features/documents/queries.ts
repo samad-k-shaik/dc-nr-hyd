@@ -1,3 +1,5 @@
+// Why this file: it loads documents and keeps them up to date while the backend works.
+
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { getDocument, getDocumentFiles, getPdfLink, listDocuments } from '../../api/client'
 import { isWorking } from './status'

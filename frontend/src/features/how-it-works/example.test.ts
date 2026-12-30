@@ -1,3 +1,5 @@
+// Why this file: it checks that the example follows the real 85% rule.
+
 import { expect, it } from 'vitest'
 import { isSure } from './example'
 

@@ -1,3 +1,5 @@
+// Why this file: every button and button-like link gets the same look.
+
 import clsx from 'clsx'
 
 export type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'

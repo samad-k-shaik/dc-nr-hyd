@@ -1,4 +1,6 @@
-"""Send real requests to the app, with practice storage instead of Google Cloud."""
+"""Why this file: it tests uploads the way a user does.
+
+It sends real requests to the app, with practice storage instead of Google Cloud."""
 
 from pathlib import Path
 

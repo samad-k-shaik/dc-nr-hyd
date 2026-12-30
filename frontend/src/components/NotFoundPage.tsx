@@ -1,3 +1,5 @@
+// Why this file: it helps people who open an address that doesn't exist.
+
 import { Link } from 'react-router'
 import { Message } from './Message'
 

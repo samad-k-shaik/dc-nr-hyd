@@ -1,3 +1,5 @@
+// Why this file: it is the white box that many pages use.
+
 import type { ReactNode } from 'react'
 
 /** A white box with a title. */

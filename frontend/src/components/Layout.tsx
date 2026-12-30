@@ -1,3 +1,5 @@
+// Why this file: it draws the top bar, so every page looks the same.
+
 import clsx from 'clsx'
 import { NavLink, Outlet } from 'react-router'
 

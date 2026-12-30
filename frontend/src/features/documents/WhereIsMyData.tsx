@@ -1,3 +1,5 @@
+// Why this file: it shows where each file of a document is stored.
+
 import type { DocumentFiles, DocumentSummary } from '../../api/types'
 import { Card } from '../../components/Card'
 import { Loading } from '../../components/Loading'

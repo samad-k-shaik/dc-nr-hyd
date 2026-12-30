@@ -1,3 +1,5 @@
+// Why this file: it checks the status words and when to stop asking the backend.
+
 import { describe, expect, it } from 'vitest'
 import { isWorking, statusLabel } from './status'
 

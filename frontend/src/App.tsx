@@ -1,3 +1,5 @@
+// Why this file: it lists every page and its address.
+
 import { createBrowserRouter, Navigate } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { Layout } from './components/Layout'
