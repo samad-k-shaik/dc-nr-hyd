@@ -7,28 +7,33 @@ from backend.app.dependencies import get_repository, get_settings, get_storage
 from backend.app.models.schemas import DocumentDetail, DocumentStatus, DocumentSummary
 from backend.app.services.repository import InMemoryDocumentRepository
 from backend.app.services.storage import FakeStorage, original_path
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
+from backend.app.services.tasks import dispatch
+from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, UploadFile
 from fastapi.responses import Response
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
 
 
 def safe_file_name(name: str) -> str:
+    # Keep only the final filename so a client cannot write outside its document folder.
     return PurePath(name or "upload.pdf").name
 
 
 @router.post("", response_model=DocumentSummary, status_code=201)
 async def upload_document(
+    background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
     settings: Settings = Depends(get_settings),
     storage: FakeStorage = Depends(get_storage),
     repository: InMemoryDocumentRepository = Depends(get_repository),
 ):
+    # Read once so validation and storage use exactly the same uploaded bytes.
     data = await file.read()
     if len(data) > settings.max_upload_mb * 1024 * 1024:
         raise HTTPException(status_code=413, detail="File is too large")
     if not data.startswith(b"%PDF"):
         raise HTTPException(status_code=415, detail="File must be a PDF")
+    # The ID is intentionally unrelated to the filename, which avoids collisions and path risks.
     now = datetime.now(UTC)
     document_id = "doc-" + secrets.token_urlsafe(9)[:12]
     file_name = safe_file_name(file.filename or "upload.pdf")
@@ -36,8 +41,22 @@ async def upload_document(
         id=document_id, file_name=file_name, size_bytes=len(data), status=DocumentStatus.UPLOADED,
         uploaded_at=now, updated_at=now,
     )
-    storage.upload("main", original_path(document_id, file_name), data, file.content_type or "application/pdf")
-    return repository.save(document)
+    storage.upload(
+        settings.storage_bucket,
+        original_path(document_id, file_name),
+        data,
+        file.content_type or "application/pdf",
+    )
+    saved = repository.save(document)
+    background_tasks.add_task(
+        dispatch,
+        document_id,
+        "full",
+        storage,
+        repository,
+        settings.storage_bucket,
+    )
+    return saved
 
 
 @router.get("", response_model=list[DocumentSummary])
@@ -58,7 +77,9 @@ def get_pdf_url(document_id: str, repository=Depends(get_repository), storage=De
     document = repository.get(document_id)
     if not document:
         raise HTTPException(status_code=404, detail="Document not found")
-    url, expires_at = storage.signed_url("main", original_path(document_id, document.file_name))
+    # The link expires so the private document is not exposed permanently.
+    settings = get_settings()
+    url, expires_at = storage.signed_url(settings.storage_bucket, original_path(document_id, document.file_name))
     return {"url": url, "expiresAt": expires_at}
 
 
