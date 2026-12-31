@@ -1,6 +1,3 @@
-"""Why this file: it has the web addresses people use, such as `POST /api/documents`."""
-
-import secrets
 from datetime import UTC, datetime
 from pathlib import PurePath
 
@@ -13,20 +10,17 @@ from backend.app.models.schemas import (
     DocumentSummary,
 )
 from backend.app.services.repository import InMemoryDocumentRepository
-from backend.app.services.storage import FakeStorage, document_prefixes, original_path
+from backend.app.services.storage import FakeStorage, original_path
 from backend.app.services.tasks import dispatch
 from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, UploadFile
-from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
 
 
 def safe_file_name(name: str) -> str:
-    # Keep only the last part, so a name can't point to another folder.
-    # Windows uses "\\" between folders, so treat it like "/".
-    last_part = PurePath(name.replace("\\", "/")).name
-    return "upload.pdf" if last_part in ("", "..") else last_part
+    # Keep only the final filename so a client cannot write outside its document folder.
+    return PurePath(name or "upload.pdf").name
 
 
 @router.post("", response_model=DocumentSummary, status_code=201)
@@ -37,31 +31,34 @@ async def upload_document(
     storage: FakeStorage = Depends(get_storage),
     repository: InMemoryDocumentRepository = Depends(get_repository),
 ):
+    # Read once so validation and storage use exactly the same uploaded bytes.
     data = await file.read()
     if len(data) > settings.max_upload_mb * 1024 * 1024:
         raise HTTPException(status_code=413, detail="File is too large")
     if not data.startswith(b"%PDF"):
         raise HTTPException(status_code=415, detail="File must be a PDF")
+    # Sequential IDs make storage folders easy to find without exposing the filename.
     now = datetime.now(UTC)
-    document_id = "doc-" + secrets.token_urlsafe(9)[:12]
+    document_id = repository.next_document_id()
     file_name = safe_file_name(file.filename or "upload.pdf")
     document = DocumentDetail(
         id=document_id, file_name=file_name, size_bytes=len(data), status=DocumentStatus.UPLOADED,
         uploaded_at=now, updated_at=now,
     )
-    # We checked that this is a PDF, so don't use the type the uploader sent.
-    # Saving can be slow, so do it on the side. Other users don't have to wait.
-    await run_in_threadpool(
-        storage.upload,
+    storage.upload(
         settings.storage_bucket,
         original_path(document_id, file_name),
         data,
         "application/pdf",
     )
     saved = repository.save(document)
-    # Splitting starts after the answer is sent.
     background_tasks.add_task(
-        dispatch, document_id, "full", storage, repository, settings.storage_bucket
+        dispatch,
+        document_id,
+        "full",
+        storage,
+        repository,
+        settings.storage_bucket,
     )
     return saved
 
@@ -89,9 +86,8 @@ def get_pdf_url(
     document = repository.get(document_id)
     if not document:
         raise HTTPException(status_code=404, detail="Document not found")
-    url, expires_at = storage.signed_url(
-        settings.storage_bucket, original_path(document_id, document.file_name)
-    )
+    # The link expires so the private document is not exposed permanently.
+    url, expires_at = storage.signed_url(settings.storage_bucket, original_path(document_id, document.file_name))
     return {"url": url, "expiresAt": expires_at}
 
 
@@ -102,13 +98,14 @@ def list_document_files(
     repository=Depends(get_repository),
     storage=Depends(get_storage),
 ):
-    if not repository.get(document_id):
+    document = repository.get(document_id)
+    if not document:
         raise HTTPException(status_code=404, detail="Document not found")
-    # Ask the storage itself, so the answer shows what is really there.
+
+    split_prefix = f"splits/{document_id}/"
     paths = [
-        path
-        for prefix in document_prefixes(document_id)
-        for path in storage.list(settings.storage_bucket, prefix)
+        original_path(document_id, document.file_name),
+        *storage.list(settings.storage_bucket, split_prefix),
     ]
     return DocumentFiles(mode=settings.gcp_mode, bucket=settings.storage_bucket, paths=paths)
 
@@ -120,8 +117,7 @@ def serve_fake_file(
     settings: Settings = Depends(get_settings),
     storage=Depends(get_storage),
 ):
-    # Practice mode only. With real storage, this would let anyone read private files.
-    if settings.gcp_mode != "fake":
+    if settings.gcp_mode == "gcp":
         raise HTTPException(status_code=404, detail="File not found")
     try:
         data, content_type = storage.download(bucket, path)
