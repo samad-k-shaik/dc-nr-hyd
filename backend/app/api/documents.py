@@ -1,4 +1,3 @@
-import secrets
 from datetime import UTC, datetime
 from pathlib import PurePath
 
@@ -33,9 +32,9 @@ async def upload_document(
         raise HTTPException(status_code=413, detail="File is too large")
     if not data.startswith(b"%PDF"):
         raise HTTPException(status_code=415, detail="File must be a PDF")
-    # The ID is intentionally unrelated to the filename, which avoids collisions and path risks.
+    # Sequential IDs make storage folders easy to find without exposing the filename.
     now = datetime.now(UTC)
-    document_id = "doc-" + secrets.token_urlsafe(9)[:12]
+    document_id = repository.next_document_id()
     file_name = safe_file_name(file.filename or "upload.pdf")
     document = DocumentDetail(
         id=document_id, file_name=file_name, size_bytes=len(data), status=DocumentStatus.UPLOADED,
