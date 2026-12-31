@@ -1,1 +1,1 @@
-"""Document processing pipeline steps."""
+"""Why this file: it marks this folder as Python code. The pipeline steps live here."""

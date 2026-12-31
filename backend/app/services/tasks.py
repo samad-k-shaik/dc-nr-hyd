@@ -1,3 +1,5 @@
+"""Why this file: it starts the pipeline after the upload is answered. Task 13 adds Cloud Tasks here."""
+
 from backend.app.pipeline.orchestrator import Pipeline
 
 

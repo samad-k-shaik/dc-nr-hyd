@@ -1,3 +1,5 @@
+# Why this file: settings for ruff (checks code style) and pytest (runs the tests).
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

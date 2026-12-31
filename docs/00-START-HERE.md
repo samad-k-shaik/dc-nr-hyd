@@ -1,4 +1,6 @@
-# START HERE: what this application is and how we build it
+# START HERE: what DocSure is and how we build it
+
+The application is called **DocSure**: a value is either sure, or a person checks it. The repository is called `dc-nr-hyd`.
 
 Read this before any task. It is written for **developers and AI agents**. If a task and this file disagree, this file wins: stop and tell the reviewer.
 
@@ -121,8 +123,9 @@ Example, with made-up values:
 | Document status | Firestore |
 | Background work | Cloud Tasks |
 | Running it | Cloud Run, one Docker image |
+| Screens (UI) | React, TypeScript, Vite, Tailwind |
 
-Don't replace any of these with another tool. There is no user interface in this project: test through the API page at `http://localhost:8080/docs`.
+Don't replace any of these with another tool. Use the application at `http://localhost:5173`, and try the API on its own at `http://localhost:8080/docs`.
 
 ## 6. Project layout
 
@@ -144,15 +147,55 @@ backend/
   app/pipeline/                the steps, scoring and vendor check
   app/services/                one file per Google service
   tests/
+frontend/src/
+  App.tsx                      the list of pages and their addresses
+  api/                         calls to the backend, and the data types
+  components/                  small parts that every page can use
+  lib/                         small helpers, and the lists of steps and storage places
+  features/upload/             the upload page
+  features/documents/          the documents list, and the page for one document
+  features/how-it-works/       explains the pipeline and Document AI with a made-up example
 infra/                         scripts that create and deploy Google Cloud resources
 ```
+
+### Who works where
+
+A **conflict** happens when two people change the same lines, and git can't choose which one to keep. If each person works in different files, this happens much less.
+
+| Task | Its own files | UI folder |
+|---|---|---|
+| 03 | `scripts/split_training_bundles.py` | - |
+| 04, 06 | `infra/README.md` | - |
+| 05, 07 | `services/docai.py`, `services/docai_mapping.py`, `pipeline/scoring.py` | `features/documents/` |
+| 08 | `pipeline/scoring.py` | `features/documents/` |
+| 09 | `pipeline/vendor_check.py` | - |
+| 10 | `services/bigquery.py`, `infra/bigquery_schema.json` | - |
+| 11 | `api/documents.py` | `features/review/` (new) |
+| 12 | `services/repository.py` | - |
+| 13 | `services/tasks.py`, `api/internal.py` | - |
+| 14 | `Dockerfile`, `infra/deploy.sh` | - |
+
+The backend files are in `backend/app/`, and the UI folders are in `frontend/src/`. The task itself has the full list of files.
+
+**Shared files.** Many tasks change these, so conflicts are most likely here: `pipeline/orchestrator.py`, `services/storage.py`, `config.py`, `dependencies.py`, `models/schemas.py`, `backend/requirements.txt`, `backend/.env.example`, `infra/setup.sh`, `frontend/src/App.tsx` and `frontend/src/api/`. Change only the lines you need, and tell the others first.
+
+**Four habits that prevent conflicts**
+
+1. Before each task: `git checkout main`, then `git pull`, then make a new branch.
+2. One task, one branch, one small pull request.
+3. Don't tidy up or rename files that aren't part of your task.
+4. If `main` changed while you were working, run `git pull origin main` on your branch, then `make test`.
+
+**When your task adds a step or stores something new,** update what the UI shows: `frontend/src/lib/steps.ts` and `frontend/src/lib/places.ts`. If it stores files, also add the folder to `document_prefixes` in `backend/app/services/storage.py`.
+
+**One rule for the data shapes:** if you change `backend/app/models/schemas.py`, change `frontend/src/api/types.ts` in the same pull request.
 
 ## 7. Where files are stored
 
 ```
 gs://<project>-doc-ai/                                     main bucket
   originals/{documentId}/{fileName}                        Task 01
-  splitted_documents/{documentId}/page-0001.pdf           Task 02
+  splits/{documentId}/page-0001.pdf                        Task 02
   classified/{vendor}_{type}/{documentId}/page-0001.pdf    Task 05
   results/{documentId}/extraction.json                     Task 07
 
@@ -173,6 +216,7 @@ All paths start with `/api`. JSON keys are `camelCase`. Times are UTC in ISO 860
 | `GET /documents?status=` | List, newest first | 200 summaries | | 01 |
 | `GET /documents/{id}` | Everything about one document | 200 detail | 404 | 01 |
 | `GET /documents/{id}/pdf-url` | Link to the PDF, about 15 minutes | 200 `url`, `expiresAt` | 404 | 01 |
+| `GET /documents/{id}/files` | Where its files are stored | 200 `mode` (`fake` or `gcp`), `bucket`, `paths` | 404 | 02 |
 | `PATCH /documents/{id}/fields/{fieldId}` | Correct or confirm: `{"value": "..."}` | 200 detail | 404, 409 | 11 |
 | `PATCH /documents/{id}/sub-documents/{subId}` | Set the label: `{"vendor": "...", "type": "..."}` | 200 summary | 404, 409, 422 | 11 |
 | `POST /documents/{id}/reclassify` | Classify and extract again | 200 summary | 404, 409 | 11 |

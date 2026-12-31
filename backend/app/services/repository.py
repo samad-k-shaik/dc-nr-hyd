@@ -1,3 +1,5 @@
+"""Why this file: it saves and finds document records. Task 12 adds Firestore here."""
+
 from copy import deepcopy
 from threading import Lock
 

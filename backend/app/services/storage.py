@@ -1,3 +1,5 @@
+"""Why this file: it saves files in memory or in Cloud Storage, and decides every file path."""
+
 from datetime import UTC, datetime, timedelta
 from urllib.parse import quote
 
@@ -35,7 +37,12 @@ def original_path(document_id: str, file_name: str) -> str:
 
 def split_path(document_id: str, page_number: int) -> str:
     """Return the object path for a one-page PDF split from an uploaded document."""
-    return f"splitted_documents/{document_id}/page-{page_number:04d}.pdf"
+    return f"splits/{document_id}/page-{page_number:04d}.pdf"
+
+
+def document_prefixes(document_id: str) -> list[str]:
+    """Return every folder that can hold files of this document. Later tasks add theirs here."""
+    return [f"originals/{document_id}/", f"splits/{document_id}/"]
 
 
 class GcsStorage:

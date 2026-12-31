@@ -1,6 +1,6 @@
-# Document processing backend (GCP)
+# DocSure
 
-Document processing for bank document bundles (invoice, packing list and waybill) using Google Document AI. It reads each document, pulls out the values, and asks a person to check anything it isn't sure about.
+DocSure is document processing for bank document bundles (invoice, packing list and waybill) using Google Document AI. It reads each document, pulls out the values, and asks a person to check anything it isn't sure about.
 
 > **This repository is public.** Never add real customer or bank documents, values or screenshots from them, passwords, keys or `.env` files.
 
@@ -57,7 +57,7 @@ Each of **5 vendors** sends **3 document types**: invoice, packing list and wayb
 ```
 gs://<project>-doc-ai/                                   main bucket
   originals/{documentId}/{fileName}                      the uploaded PDF
-  splitted_documents/{documentId}/page-0001.pdf         one file per page
+  splits/{documentId}/page-0001.pdf                      one file per page
   classified/{vendor}_{type}/{documentId}/page-0001.pdf  the 15 folders
   results/{documentId}/extraction.json                   values, boxes and page numbers
 
@@ -82,6 +82,7 @@ dc-nr-hyd/
 ├── Makefile                Every command: make dev, make test … (Task 00)
 ├── samples/                Made-up test document (Task 00)
 ├── backend/                API + Document AI pipeline: FastAPI, code and tests (from Task 00)
+├── frontend/               The screens people use: React + TypeScript, one folder per feature
 ├── infra/                  Google Cloud setup and deploy (from Task 01)
 ├── scripts/                Prepares training documents (Task 03)
 └── Dockerfile              One image for the application (Task 14)
@@ -89,17 +90,17 @@ dc-nr-hyd/
 
 ## Quick start
 
-These commands work once their task is done. You need Python 3.12.
+These commands work once their task is done. You need Python 3.12 and [Node.js](https://nodejs.org) 24.
 
 | Command | What it does | Added in |
 |---|---|---|
-| `make install` | Once: sets up Python and the packages | Task 00 |
-| `make dev` | Runs the API on http://localhost:8080 | Task 00 |
-| `make test` | Every check: code style and tests | Task 00 |
+| `make install` | Once, and again when packages change: installs the Python and UI packages | Task 00 |
+| `make dev` | Runs the UI on http://localhost:5173 and the API on http://localhost:8080 | Task 00 |
+| `make test` | Every check: code style and tests, for the backend and the UI | Task 00 |
 | `make docker-run` | Runs the application in Docker | Task 14 |
 | `make deploy` | Deploys to Cloud Run. Costs money, so ask first | Task 14 |
 
-`make dev` uses offline stand-ins for Google Cloud (`GCP_MODE=fake`), so it needs no Google Cloud account. There is no user interface: try the API in the browser at http://localhost:8080/docs.
+`make dev` uses offline stand-ins for Google Cloud (`GCP_MODE=fake`), so it needs no Google Cloud account. Open http://localhost:5173 to use the application, or http://localhost:8080/docs to try the API on its own.
 
 ## Tasks
 
@@ -129,7 +130,7 @@ Start with the pinned issue [START HERE: all tasks in order](https://github.com/
 **Developers**
 
 1. Read the [START HERE guide](docs/00-START-HERE.md), then the whole task. New to Google Cloud? The guide begins with a section for you.
-2. Create the branch named in the task.
+2. Get the newest `main` (`git checkout main && git pull`), then create the branch named in the task.
 3. Build one step, run its check, and comment on the issue.
 4. Open a pull request. `main` is protected, so a reviewer must approve it.
 

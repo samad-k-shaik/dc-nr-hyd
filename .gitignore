@@ -1,3 +1,5 @@
+# Why this file: it keeps secrets, installed packages and temporary files out of git.
+
 .env
 backend/.env
 backend/.venv/
@@ -6,4 +8,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 infra/*.local.yaml
+node_modules/
+frontend/dist/
 .DS_Store
