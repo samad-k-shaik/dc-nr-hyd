@@ -3,7 +3,12 @@ from pathlib import PurePath
 
 from backend.app.config import Settings
 from backend.app.dependencies import get_repository, get_settings, get_storage
-from backend.app.models.schemas import DocumentDetail, DocumentStatus, DocumentSummary
+from backend.app.models.schemas import (
+    DocumentDetail,
+    DocumentFiles,
+    DocumentStatus,
+    DocumentSummary,
+)
 from backend.app.services.repository import InMemoryDocumentRepository
 from backend.app.services.storage import FakeStorage, original_path
 from backend.app.services.tasks import dispatch
@@ -44,7 +49,7 @@ async def upload_document(
         settings.storage_bucket,
         original_path(document_id, file_name),
         data,
-        file.content_type or "application/pdf",
+        "application/pdf",
     )
     saved = repository.save(document)
     background_tasks.add_task(
@@ -72,18 +77,48 @@ def get_document(document_id: str, repository=Depends(get_repository)):
 
 
 @router.get("/{document_id}/pdf-url")
-def get_pdf_url(document_id: str, repository=Depends(get_repository), storage=Depends(get_storage)):
+def get_pdf_url(
+    document_id: str,
+    settings: Settings = Depends(get_settings),
+    repository=Depends(get_repository),
+    storage=Depends(get_storage),
+):
     document = repository.get(document_id)
     if not document:
         raise HTTPException(status_code=404, detail="Document not found")
     # The link expires so the private document is not exposed permanently.
-    settings = get_settings()
     url, expires_at = storage.signed_url(settings.storage_bucket, original_path(document_id, document.file_name))
     return {"url": url, "expiresAt": expires_at}
 
 
+@router.get("/{document_id}/files", response_model=DocumentFiles)
+def list_document_files(
+    document_id: str,
+    settings: Settings = Depends(get_settings),
+    repository=Depends(get_repository),
+    storage=Depends(get_storage),
+):
+    document = repository.get(document_id)
+    if not document:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    split_prefix = f"splits/{document_id}/"
+    paths = [
+        original_path(document_id, document.file_name),
+        *storage.list(settings.storage_bucket, split_prefix),
+    ]
+    return DocumentFiles(mode=settings.gcp_mode, bucket=settings.storage_bucket, paths=paths)
+
+
 @router.get("/storage/{bucket}/{path:path}", include_in_schema=False)
-def serve_fake_file(bucket: str, path: str, storage=Depends(get_storage)):
+def serve_fake_file(
+    bucket: str,
+    path: str,
+    settings: Settings = Depends(get_settings),
+    storage=Depends(get_storage),
+):
+    if settings.gcp_mode == "gcp":
+        raise HTTPException(status_code=404, detail="File not found")
     try:
         data, content_type = storage.download(bucket, path)
     except KeyError as exc:
